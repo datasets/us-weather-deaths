@@ -1,0 +1,13 @@
+{
+  "name": "us-weather-deaths-build",
+  "private": true,
+  "type": "module",
+  "description": "Build dependency for us-weather-deaths (not published): pdfjs-dist reads the NWS PDFs.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/build.test.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.4.530"
+  }
+}
