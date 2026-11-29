@@ -1,7 +1,7 @@
 {
   "name": "us-weather-deaths",
   "title": "US Weather Deaths by Hazard and State, 1997-2025 (NWS Storm Data)",
-  "description": "Deaths, injuries and property and crop damage from weather in the United States, 1997 to 2025, as compiled by the National Weather Service (NWS) from Storm Data and published on its Weather Related Fatality and Injury Statistics pages (weather.gov/hazstat): national figures for every event type (heat, tornado, flash flood, rip current and 25 others), totals for each state, territory and marine area, and deaths by state for eight hazard groups (heat, cold, flood, lightning, tornado, tropical cyclone, wind, winter). These are the NWS's own attributions, not death-certificate counts: the CDC is the official source for cause of death, and Storm Data undercounts heat deaths in particular. 2025 figures are preliminary. Damage is in nominal US dollars.",
+  "description": "Deaths, injuries and property and crop damage from weather in the United States, 1997 to 2025, as compiled by the National Weather Service (NWS) from Storm Data and published on its Weather Related Fatality and Injury Statistics pages (weather.gov/hazstat): national figures for 26-27 event types per year, covering 27 distinct normalized types across 1997-2025, totals for each state, territory and marine area, and deaths by state for eight hazard groups (heat, cold, flood, lightning, tornado, tropical cyclone, wind, winter). These are the NWS's own attributions, not death-certificate counts: the CDC is the official source for cause of death, and Storm Data undercounts heat deaths in particular. 2025 figures are preliminary. Damage figures are NWS estimates in millions of nominal US dollars.",
   "status": "structured",
   "licenses": [
     {
@@ -38,7 +38,7 @@
           { "name": "hazard_category", "type": "string", "description": "The heading NWS groups the event under.", "constraints": { "enum": ["Convection", "Extreme Temperatures", "Flood", "Marine", "Tropical Cyclones", "Winter", "Other"] } },
           { "name": "hazard", "type": "string", "description": "Event type exactly as NWS prints it that year." },
           { "name": "hazard_id", "type": "string", "description": "Slug of the event type. Folds only two spelling changes: Tstm Wind = Thunderstorm Wind (2007), Tropical Storm/Hurricane = Tropical Storm / Hurricane (2007). Rip Current (from 2002) and Small Stream/Urban Flood (to 2006) are not folded into anything." },
-          { "name": "fatalities", "type": "integer", "description": "Deaths NWS attributes to the event type, direct and indirect, from Storm Data. Not a death-certificate count." },
+          { "name": "fatalities", "type": "integer", "description": "Deaths NWS attributes to the event type, from Storm Data. Not a death-certificate count." },
           { "name": "injuries", "type": "integer", "description": "Injuries NWS attributes to the event type." },
           { "name": "property_damage_musd", "type": "number", "description": "Property damage, millions of nominal US dollars of that year (1 decimal to 2006, 2 from 2007)." },
           { "name": "crop_damage_musd", "type": "number", "description": "Crop damage, millions of nominal US dollars." },
@@ -82,7 +82,7 @@
           { "name": "state_code", "type": "string", "description": "Two-letter NWS area code, as in state-totals." },
           { "name": "state", "type": "string", "description": "Name of the state, territory or marine area." },
           { "name": "area_type", "type": "string", "description": "state, district, territory or marine.", "constraints": { "enum": ["state", "district", "territory", "marine"] } },
-          { "name": "hazard", "type": "string", "description": "The NWS per-hazard report: heat; cold; flood (flash flood + river flood, + small stream/urban flood to 2006); lightning; tornado; tropical-cyclone; wind (thunderstorm wind + high wind); winter (winter storm + ice). Other event types (rip currents, avalanches, fire weather and more) have no state breakdown.", "constraints": { "enum": ["cold", "flood", "heat", "lightning", "tornado", "tropical-cyclone", "wind", "winter"] } },
+          { "name": "hazard", "type": "string", "description": "The NWS per-hazard report: heat; cold; flood (flash flood + river flood, + small stream/urban flood to 2006); lightning; tornado; tropical-cyclone; wind (thunderstorm wind + high wind); winter (winter storm + ice). Other event types, including rip currents, avalanches, fire weather and coastal storms, are included in the national and state totals but are not covered by the eight per-hazard reports extracted here.", "constraints": { "enum": ["cold", "flood", "heat", "lightning", "tornado", "tropical-cyclone", "wind", "winter"] } },
           { "name": "fatalities", "type": "integer", "description": "Deaths in the area from the hazard, the TOTAL column of the report's fatalities-by-state-and-location table. 0 for every area in that year's state table that the report does not list." },
           { "name": "source_document", "type": "string", "description": "The NWS PDF the row was read from." }
         ],
