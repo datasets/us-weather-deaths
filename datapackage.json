@@ -1,7 +1,7 @@
 {
   "name": "us-weather-deaths",
-  "title": "US Weather Deaths by Hazard and State, 1997-2025 (NWS Storm Data)",
-  "description": "Deaths, injuries and property and crop damage from weather in the United States, 1997 to 2025, as compiled by the National Weather Service (NWS) from Storm Data and published on its Weather Related Fatality and Injury Statistics pages (weather.gov/hazstat): national figures for 26-27 event types per year, covering 27 distinct normalized types across 1997-2025, totals for each state, territory and marine area, and deaths by state for eight hazard groups (heat, cold, flood, lightning, tornado, tropical cyclone, wind, winter). These are the NWS's own attributions, not death-certificate counts: the CDC is the official source for cause of death, and Storm Data undercounts heat deaths in particular. 2025 figures are preliminary. Damage figures are NWS estimates in millions of nominal US dollars.",
+  "title": "US Weather Deaths by Hazard and State, 1997–2025 (NWS)",
+  "description": "NWS Storm Data deaths, injuries and damage by weather hazard and location, 1997–2025. These are NWS attributions, not death-certificate totals; heat deaths are undercounted. Figures for 2025 are preliminary. Damage estimates use nominal US dollars.",
   "status": "structured",
   "licenses": [
     {

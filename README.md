@@ -1,3 +1,7 @@
+NWS Storm Data deaths, injuries and damage by weather hazard and location, 1997–2025. These are NWS attributions, not death-certificate totals; heat deaths are undercounted. Figures for 2025 are preliminary. Damage estimates use nominal US dollars.
+
+## Coverage and sources
+
 How many people weather kills in the United States, what kills them and where, year by year from 1997 to 2025, as counted by the National Weather Service (NWS). Three tables: deaths, injuries and damage nationally for each of 26-27 event types; the same totals for each state, territory and marine area; and deaths by state for eight hazard groups (heat, cold, flood, lightning, tornado, tropical cyclone, wind, winter). Over the 29 years NWS counts 18,867 weather deaths. The figures are NWS's own attributions from Storm Data, not death-certificate counts, and 2025 is preliminary.
 
 ## What stands out
