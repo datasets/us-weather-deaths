@@ -1,4 +1,4 @@
-NWS Storm Data deaths, injuries and damage by weather hazard and location, 1997–2025. These are NWS attributions, not death-certificate totals; heat deaths are undercounted. Figures for 2025 are preliminary. Damage estimates use nominal US dollars.
+NWS Storm Data deaths, injuries and damage by weather hazard and location, 1997–2025. These are NWS attributions, not death-certificate totals; heat deaths are undercounted. Figures for 2025 are preliminary. Damage estimates are in millions of nominal US dollars.
 
 ## Coverage and sources
 
