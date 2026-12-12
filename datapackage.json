@@ -1,7 +1,7 @@
 {
   "name": "us-weather-deaths",
-  "title": "US Weather Deaths by Hazard and State, 1997–2025 (NWS)",
-  "description": "NWS Storm Data deaths, injuries and damage by weather hazard and location, 1997–2025. These are NWS attributions, not death-certificate totals; heat deaths are undercounted. Figures for 2025 are preliminary. Damage estimates are in millions of nominal US dollars.",
+  "title": "US Weather Deaths by Hazard and State",
+  "description": "Heat killed about 5,400 people in the US from 1997 to 2025 by the National Weather Service's count, more than twice as many as tornadoes, and the true toll is higher. Deaths, injuries and damage from each kind of weather, for every state, every year since 1997.",
   "status": "structured",
   "licenses": [
     {
@@ -24,7 +24,10 @@
       "path": "https://www.weather.gov/media/hazstat/heat24.pdf"
     }
   ],
-  "upkeep": { "mode": "frozen", "snapshot": "2026-11-29" },
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-11-29"
+  },
   "resources": [
     {
       "path": "data/national-by-hazard.csv",
@@ -34,18 +37,72 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          { "name": "year", "type": "integer", "description": "Calendar year of the events. 2025 is preliminary." },
-          { "name": "hazard_category", "type": "string", "description": "The heading NWS groups the event under.", "constraints": { "enum": ["Convection", "Extreme Temperatures", "Flood", "Marine", "Tropical Cyclones", "Winter", "Other"] } },
-          { "name": "hazard", "type": "string", "description": "Event type exactly as NWS prints it that year." },
-          { "name": "hazard_id", "type": "string", "description": "Slug of the event type. Folds only two spelling changes: Tstm Wind = Thunderstorm Wind (2007), Tropical Storm/Hurricane = Tropical Storm / Hurricane (2007). Rip Current (from 2002) and Small Stream/Urban Flood (to 2006) are not folded into anything." },
-          { "name": "fatalities", "type": "integer", "description": "Deaths NWS attributes to the event type, from Storm Data. Not a death-certificate count." },
-          { "name": "injuries", "type": "integer", "description": "Injuries NWS attributes to the event type." },
-          { "name": "property_damage_musd", "type": "number", "description": "Property damage, millions of nominal US dollars of that year (1 decimal to 2006, 2 from 2007)." },
-          { "name": "crop_damage_musd", "type": "number", "description": "Crop damage, millions of nominal US dollars." },
-          { "name": "total_damage_musd", "type": "number", "description": "Property plus crop damage as NWS prints it, millions of nominal US dollars." },
-          { "name": "source_document", "type": "string", "description": "The NWS PDF the row was read from (https://www.weather.gov/media/hazstat/<file>)." }
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year of the events. 2025 is preliminary."
+          },
+          {
+            "name": "hazard_category",
+            "type": "string",
+            "description": "The heading NWS groups the event under.",
+            "constraints": {
+              "enum": [
+                "Convection",
+                "Extreme Temperatures",
+                "Flood",
+                "Marine",
+                "Tropical Cyclones",
+                "Winter",
+                "Other"
+              ]
+            }
+          },
+          {
+            "name": "hazard",
+            "type": "string",
+            "description": "Event type exactly as NWS prints it that year."
+          },
+          {
+            "name": "hazard_id",
+            "type": "string",
+            "description": "Slug of the event type. Folds only two spelling changes: Tstm Wind = Thunderstorm Wind (2007), Tropical Storm/Hurricane = Tropical Storm / Hurricane (2007). Rip Current (from 2002) and Small Stream/Urban Flood (to 2006) are not folded into anything."
+          },
+          {
+            "name": "fatalities",
+            "type": "integer",
+            "description": "Deaths NWS attributes to the event type, from Storm Data. Not a death-certificate count."
+          },
+          {
+            "name": "injuries",
+            "type": "integer",
+            "description": "Injuries NWS attributes to the event type."
+          },
+          {
+            "name": "property_damage_musd",
+            "type": "number",
+            "description": "Property damage, millions of nominal US dollars of that year (1 decimal to 2006, 2 from 2007)."
+          },
+          {
+            "name": "crop_damage_musd",
+            "type": "number",
+            "description": "Crop damage, millions of nominal US dollars."
+          },
+          {
+            "name": "total_damage_musd",
+            "type": "number",
+            "description": "Property plus crop damage as NWS prints it, millions of nominal US dollars."
+          },
+          {
+            "name": "source_document",
+            "type": "string",
+            "description": "The NWS PDF the row was read from (https://www.weather.gov/media/hazstat/<file>)."
+          }
         ],
-        "primaryKey": ["year", "hazard"]
+        "primaryKey": [
+          "year",
+          "hazard"
+        ]
       }
     },
     {
@@ -56,18 +113,69 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          { "name": "year", "type": "integer", "description": "Calendar year. 2025 is preliminary." },
-          { "name": "state_code", "type": "string", "description": "Two-letter code NWS uses: USPS codes for states, DC and territories; NWS marine-area codes (e.g. GM Gulf of Mexico, LM Lake Michigan) for coastal waters and the Great Lakes." },
-          { "name": "state", "type": "string", "description": "Name of the state, territory or marine area, as NWS prints it from 2007." },
-          { "name": "area_type", "type": "string", "description": "state (the 50 states), district (DC), territory (AS, GU, PR, VI) or marine (coastal waters, Great Lakes, St Lawrence). Marine areas are listed from 2007; earlier tables have no marine rows.", "constraints": { "enum": ["state", "district", "territory", "marine"] } },
-          { "name": "fatalities", "type": "integer", "description": "Weather deaths in the area, all hazards, from Storm Data." },
-          { "name": "injuries", "type": "integer", "description": "Weather injuries in the area, all hazards." },
-          { "name": "property_damage_musd", "type": "number", "description": "Property damage, millions of nominal US dollars." },
-          { "name": "crop_damage_musd", "type": "number", "description": "Crop damage, millions of nominal US dollars." },
-          { "name": "total_damage_musd", "type": "number", "description": "Property plus crop damage as NWS prints it, millions of nominal US dollars." },
-          { "name": "source_document", "type": "string", "description": "The NWS PDF the row was read from." }
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year. 2025 is preliminary."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter code NWS uses: USPS codes for states, DC and territories; NWS marine-area codes (e.g. GM Gulf of Mexico, LM Lake Michigan) for coastal waters and the Great Lakes."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Name of the state, territory or marine area, as NWS prints it from 2007."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "state (the 50 states), district (DC), territory (AS, GU, PR, VI) or marine (coastal waters, Great Lakes, St Lawrence). Marine areas are listed from 2007; earlier tables have no marine rows.",
+            "constraints": {
+              "enum": [
+                "state",
+                "district",
+                "territory",
+                "marine"
+              ]
+            }
+          },
+          {
+            "name": "fatalities",
+            "type": "integer",
+            "description": "Weather deaths in the area, all hazards, from Storm Data."
+          },
+          {
+            "name": "injuries",
+            "type": "integer",
+            "description": "Weather injuries in the area, all hazards."
+          },
+          {
+            "name": "property_damage_musd",
+            "type": "number",
+            "description": "Property damage, millions of nominal US dollars."
+          },
+          {
+            "name": "crop_damage_musd",
+            "type": "number",
+            "description": "Crop damage, millions of nominal US dollars."
+          },
+          {
+            "name": "total_damage_musd",
+            "type": "number",
+            "description": "Property plus crop damage as NWS prints it, millions of nominal US dollars."
+          },
+          {
+            "name": "source_document",
+            "type": "string",
+            "description": "The NWS PDF the row was read from."
+          }
         ],
-        "primaryKey": ["year", "state_code"]
+        "primaryKey": [
+          "year",
+          "state_code"
+        ]
       }
     },
     {
@@ -78,15 +186,201 @@
       "encoding": "utf-8",
       "schema": {
         "fields": [
-          { "name": "year", "type": "integer", "description": "Calendar year. 2025 is preliminary." },
-          { "name": "state_code", "type": "string", "description": "Two-letter NWS area code, as in state-totals." },
-          { "name": "state", "type": "string", "description": "Name of the state, territory or marine area." },
-          { "name": "area_type", "type": "string", "description": "state, district, territory or marine.", "constraints": { "enum": ["state", "district", "territory", "marine"] } },
-          { "name": "hazard", "type": "string", "description": "The NWS per-hazard report: heat; cold; flood (flash flood + river flood, + small stream/urban flood to 2006); lightning; tornado; tropical-cyclone; wind (thunderstorm wind + high wind); winter (winter storm + ice). Other event types, including rip currents, avalanches, fire weather and coastal storms, are included in the national and state totals but are not covered by the eight per-hazard reports extracted here.", "constraints": { "enum": ["cold", "flood", "heat", "lightning", "tornado", "tropical-cyclone", "wind", "winter"] } },
-          { "name": "fatalities", "type": "integer", "description": "Deaths in the area from the hazard, the TOTAL column of the report's fatalities-by-state-and-location table. 0 for every area in that year's state table that the report does not list." },
-          { "name": "source_document", "type": "string", "description": "The NWS PDF the row was read from." }
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Calendar year. 2025 is preliminary."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter NWS area code, as in state-totals."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "Name of the state, territory or marine area."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "state, district, territory or marine.",
+            "constraints": {
+              "enum": [
+                "state",
+                "district",
+                "territory",
+                "marine"
+              ]
+            }
+          },
+          {
+            "name": "hazard",
+            "type": "string",
+            "description": "The NWS per-hazard report: heat; cold; flood (flash flood + river flood, + small stream/urban flood to 2006); lightning; tornado; tropical-cyclone; wind (thunderstorm wind + high wind); winter (winter storm + ice). Other event types, including rip currents, avalanches, fire weather and coastal storms, are included in the national and state totals but are not covered by the eight per-hazard reports extracted here.",
+            "constraints": {
+              "enum": [
+                "cold",
+                "flood",
+                "heat",
+                "lightning",
+                "tornado",
+                "tropical-cyclone",
+                "wind",
+                "winter"
+              ]
+            }
+          },
+          {
+            "name": "fatalities",
+            "type": "integer",
+            "description": "Deaths in the area from the hazard, the TOTAL column of the report's fatalities-by-state-and-location table. 0 for every area in that year's state table that the report does not list."
+          },
+          {
+            "name": "source_document",
+            "type": "string",
+            "description": "The NWS PDF the row was read from."
+          }
         ],
-        "primaryKey": ["year", "state_code", "hazard"]
+        "primaryKey": [
+          "year",
+          "state_code",
+          "hazard"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "deaths-by-hazard",
+      "title": "Heat kills more Americans than any other kind of weather",
+      "description": "Deaths attributed to each weather hazard by the National Weather Service, all years 1997 to 2025 added together; 2025 is preliminary. Heat deaths are undercounted.",
+      "resources": [
+        "national-by-hazard"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "fatalities",
+                "as": "deaths"
+              }
+            ],
+            "groupby": [
+              "hazard_id"
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "deaths",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 10"
+          },
+          {
+            "calculate": "datum.hazard_id === 'heat' ? 'Heat' : datum.hazard_id === 'tornado' ? 'Tornadoes' : datum.hazard_id === 'flash-flood' ? 'Flash floods' : datum.hazard_id === 'tropical-storm-hurricane' ? 'Hurricanes and tropical storms' : datum.hazard_id === 'rip-current' ? 'Rip currents' : datum.hazard_id === 'lightning' ? 'Lightning' : datum.hazard_id === 'cold' ? 'Cold' : datum.hazard_id === 'thunderstorm-wind' ? 'Thunderstorm winds' : datum.hazard_id === 'high-wind' ? 'High winds' : datum.hazard_id === 'winter-storm' ? 'Winter storms' : datum.hazard_id",
+            "as": "Hazard"
+          },
+          {
+            "calculate": "datum.hazard_id === 'heat' ? 'heat' : 'other'",
+            "as": "is_heat"
+          },
+          {
+            "calculate": "format(round(datum.deaths / 10) * 10, ',d')",
+            "as": "label"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "Hazard",
+            "type": "nominal",
+            "sort": {
+              "field": "deaths",
+              "order": "descending"
+            },
+            "axis": {
+              "title": null,
+              "labelLimit": 240
+            }
+          },
+          "x": {
+            "field": "deaths",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                6000
+              ]
+            },
+            "axis": {
+              "title": "Deaths, 1997-2025",
+              "format": ",d"
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "field": "is_heat",
+                "type": "nominal",
+                "scale": {
+                  "domain": [
+                    "heat",
+                    "other"
+                  ],
+                  "range": [
+                    "#111827",
+                    "#8b929d"
+                  ]
+                },
+                "legend": null
+              },
+              "tooltip": [
+                {
+                  "field": "Hazard"
+                },
+                {
+                  "field": "deaths",
+                  "title": "Deaths, 1997-2025",
+                  "format": ",d"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 11,
+              "color": "#555"
+            },
+            "encoding": {
+              "text": {
+                "field": "label"
+              }
+            }
+          }
+        ]
       }
     }
   ]
