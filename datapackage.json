@@ -305,48 +305,60 @@
             "as": "label"
           }
         ],
-        "encoding": {
-          "y": {
-            "field": "Hazard",
-            "type": "nominal",
-            "sort": [
-              "Heat",
-              "Tornadoes",
-              "Flash floods",
-              "Hurricanes and tropical storms",
-              "Rip currents",
-              "Lightning",
-              "Cold",
-              "Thunderstorm winds",
-              "High winds",
-              "Winter storms"
-            ],
-            "axis": {
-              "title": null,
-              "labelLimit": 240
-            }
-          },
-          "x": {
-            "field": "deaths",
-            "type": "quantitative",
-            "scale": {
-              "domain": [
-                0,
-                6000
-              ]
-            },
-            "axis": {
-              "title": "Deaths, 1997-2025",
-              "format": ",d"
-            }
-          }
-        },
         "layer": [
           {
             "mark": {
               "type": "bar"
             },
             "encoding": {
+              "y": {
+                "field": "Hazard",
+                "type": "nominal",
+                "sort": [
+                  "Heat",
+                  "Tornadoes",
+                  "Flash floods",
+                  "Hurricanes and tropical storms",
+                  "Rip currents",
+                  "Lightning",
+                  "Cold",
+                  "Thunderstorm winds",
+                  "High winds",
+                  "Winter storms"
+                ],
+                "axis": {
+                  "title": null,
+                  "labelLimit": 240
+                },
+                "scale": {
+                  "domain": [
+                    "Heat",
+                    "Tornadoes",
+                    "Flash floods",
+                    "Hurricanes and tropical storms",
+                    "Rip currents",
+                    "Lightning",
+                    "Cold",
+                    "Thunderstorm winds",
+                    "High winds",
+                    "Winter storms"
+                  ]
+                }
+              },
+              "x": {
+                "field": "deaths",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    6000
+                  ]
+                },
+                "axis": {
+                  "title": "Deaths, 1997-2025",
+                  "format": ",d"
+                }
+              },
               "color": {
                 "field": "is_heat",
                 "type": "nominal",
@@ -383,6 +395,54 @@
               "color": "#555"
             },
             "encoding": {
+              "y": {
+                "field": "Hazard",
+                "type": "nominal",
+                "sort": [
+                  "Heat",
+                  "Tornadoes",
+                  "Flash floods",
+                  "Hurricanes and tropical storms",
+                  "Rip currents",
+                  "Lightning",
+                  "Cold",
+                  "Thunderstorm winds",
+                  "High winds",
+                  "Winter storms"
+                ],
+                "axis": {
+                  "title": null,
+                  "labelLimit": 240
+                },
+                "scale": {
+                  "domain": [
+                    "Heat",
+                    "Tornadoes",
+                    "Flash floods",
+                    "Hurricanes and tropical storms",
+                    "Rip currents",
+                    "Lightning",
+                    "Cold",
+                    "Thunderstorm winds",
+                    "High winds",
+                    "Winter storms"
+                  ]
+                }
+              },
+              "x": {
+                "field": "deaths",
+                "type": "quantitative",
+                "scale": {
+                  "domain": [
+                    0,
+                    6000
+                  ]
+                },
+                "axis": {
+                  "title": "Deaths, 1997-2025",
+                  "format": ",d"
+                }
+              },
               "text": {
                 "field": "label"
               }
