@@ -253,8 +253,8 @@
   "views": [
     {
       "name": "deaths-by-hazard",
-      "title": "Heat kills more Americans than any other kind of weather",
-      "description": "Deaths attributed to each weather hazard by the National Weather Service, all years 1997 to 2025 added together; 2025 is preliminary. Heat deaths are undercounted.",
+      "title": "Heat is the top killer in the US weather service's count",
+      "description": "Deaths attributed to each weather hazard by the National Weather Service, all years 1997 to 2025 added together; 2025 is preliminary. Heat deaths are undercounted. Death certificates list more deaths from cold.",
       "resources": [
         "national-by-hazard"
       ],
