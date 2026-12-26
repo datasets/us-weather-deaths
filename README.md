@@ -1,4 +1,4 @@
-Heat killed about 5,400 people in the US from 1997 to 2025 by the National Weather Service's count, more than twice as many as tornadoes, and the true toll is higher. Deaths, injuries and damage from each kind of weather, for every state, every year since 1997.
+Heat killed about 5,400 people in the US from 1997 to 2025 by the National Weather Service's count, more than twice as many as tornadoes, and the true toll is higher. Deaths, injuries and damage from each kind of weather nationally, and totals and deaths by main hazard for every state, every year since 1997.
 
 ## Coverage and sources
 
