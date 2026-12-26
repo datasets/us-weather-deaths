@@ -8,6 +8,10 @@ How many people weather kills in the United States, what kills them and where, y
 
 Heat has the largest cumulative fatality count among NWS event types in 1997-2025: 5,366 of 18,867 deaths, followed by tornadoes (2,167) and flash floods (2,015). Arizona accounts for 1,990 recorded heat deaths, including 1,905 during 2019-2025. Its sharp increase in 2019 suggests a reporting change, so comparisons across that break need caution; the archived reports do not establish its cause. These are NWS Storm Data counts, which undercount heat deaths compared with CDC death certificates. 2025 is preliminary.
 
+## Stories from this data
+
+- [From 1999 to 2024, nearly twice as many US death certificates listed cold as heat](https://datahub.io/blog/heat-deaths): The weather service ranks heat as the deadliest weather hazard. US death certificates for 1999–2024 list cold in 45,301 deaths and heat in 23,951. The gap has narrowed: in 2023 heat reached 95% of cold.
+
 ## Data
 
 `data/national-by-hazard.csv`: one row per year and event type, 759 rows. `year`, `hazard_category` (NWS's heading: Convection, Extreme Temperatures, Flood, Marine, Tropical Cyclones, Winter, Other), `hazard` (the label NWS prints that year), `hazard_id`, `fatalities`, `injuries`, `property_damage_musd`, `crop_damage_musd`, `total_damage_musd`, `source_document`. Read from NWS's annual *Summary of U.S. Natural Hazard Statistics*. The rows of each year sum exactly to the total row NWS prints for deaths and injuries (the total rows themselves are not repeated here).
